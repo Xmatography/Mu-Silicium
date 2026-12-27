@@ -774,12 +774,35 @@
 </details>
 
 <details>
-<summary><b><strong>MediaTek P65/G80 Devices</strong></b></summary>
+<summary><b><strong>MediaTek P65/G80/G81 Devices</strong></b></summary>
 
 <br>
 
 <details>
 <summary><b><strong>Xiaomi Devices</strong></b></summary>
+
+## Xiaomi Redmi 14C
+
+**State:** Active <br>
+**Codename:** lake
+
+**Contributors:** [Xmatography](https://github.com/Xmatography/)
+
+### UEFI Status
+
+| Feature            | Description | State |
+|:-------------------|:------------|:-----:|
+| Display            |             | ✅    |
+| Internal Storage   | Untested    | ❔    |
+| Side Buttons       |             | ✅    |
+| USB Host Mode      |             | ❌    |
+| USB Device Mode    |             | ❌    |
+| USB Power Delivery |             | ❌    |
+| SD Card            | Untested    | ❔    |
+| Windows Boot       | Untested    | ❔    |
+| Linux Boot         | Untested    | ❔    |
+
+---
 
 ## Xiaomi Redmi 9
 
