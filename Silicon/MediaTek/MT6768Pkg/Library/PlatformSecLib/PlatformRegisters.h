@@ -4,11 +4,13 @@
 //
 // Display OVL Registers
 //
+#define OVL_SRC_CON                    0x2C
 #define OVL_PITCH_OFFSET(x)           (0x44 + 0x20 * (x))
 
 //
 // Display OVL Bits
 //
+#define OVL_L0_EN                      BIT0
 #define OVL_CONST_BLEND                BIT28
 
 //

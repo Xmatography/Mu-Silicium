@@ -23,5 +23,6 @@
   SiliciumPkg/SiliciumPkg.dec
 
 [LibraryClasses]
+  BaseMemoryLib
   IoLib
   MemoryMapHelperLib
