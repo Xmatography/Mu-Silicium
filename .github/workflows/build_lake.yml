@@ -6,6 +6,7 @@ on:
     paths:
       - 'Platforms/Xiaomi/lakePkg/**'
       - 'Silicon/MediaTek/**'
+      - 'Silicon/Silicium/SiliciumPkg/Include/Resources/**'
       - 'Resources/Configs/lake.toml'
       - '.github/workflows/build_lake.yml'
   workflow_dispatch:
