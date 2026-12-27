@@ -1,0 +1,62 @@
+name: Build UEFI for Xiaomi Redmi 14C (lake)
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - 'Platforms/Xiaomi/lakePkg/**'
+      - 'Resources/Configs/lake.toml'
+      - '.github/workflows/build_lake.yml'
+  workflow_dispatch:
+    inputs:
+      build_mode:
+        description: 'UEFI build target'
+        required: true
+        default: 'DEBUG'
+        type: choice
+        options:
+          - DEBUG
+          - RELEASE
+      fb_width:
+        description: 'Framebuffer width/stride (736 = 32px MTK aligned, 720 = raw panel width)'
+        required: true
+        default: '736'
+        type: choice
+        options:
+          - '736'
+          - '720'
+
+env:
+  CI_BUILD: true
+  CLANGPDB_AARCH64_PREFIX: aarch64-linux-gnu-
+
+jobs:
+  build-lake:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup build environment
+        run: bash ./setup_env.sh -p apt
+
+      - name: Apply optional framebuffer width override
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.fb_width != '' }}
+        run: |
+          sed -i "s/PcdFrameBufferWidth|[0-9]\+/PcdFrameBufferWidth|${{ inputs.fb_width }}/" Platforms/Xiaomi/lakePkg/lake.dsc
+          grep "PcdFrameBufferWidth" Platforms/Xiaomi/lakePkg/lake.dsc
+
+      - name: Build Mu-Silicium UEFI for lake
+        run: |
+          MODE="${{ inputs.build_mode || 'DEBUG' }}"
+          python3 build_uefi.py -d lake -r "${MODE}" -c
+          ls -lh Mu-lake.img Build/lakePkg/*/FV/SILICIUM_UEFI.fd
+
+      - name: Upload Mu-lake.img artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: Mu-lake-${{ inputs.build_mode || 'DEBUG' }}-fb${{ inputs.fb_width || '736' }}
+          path: |
+            ./Mu-lake.img
+            ./Build/lakePkg/*/FV/SILICIUM_UEFI.fd
+          compression-level: 9
