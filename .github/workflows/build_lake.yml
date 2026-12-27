@@ -5,7 +5,7 @@ on:
     branches: ["main"]
     paths:
       - 'Platforms/Xiaomi/lakePkg/**'
-      - 'Silicon/MediaTek/MT6768Pkg/**'
+      - 'Silicon/MediaTek/**'
       - 'Resources/Configs/lake.toml'
       - '.github/workflows/build_lake.yml'
   workflow_dispatch:

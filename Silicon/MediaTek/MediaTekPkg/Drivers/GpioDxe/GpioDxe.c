@@ -41,9 +41,9 @@ GpioGetDir(
   if (Pin > gPlatformInfo.MaxPin)
     return EFI_INVALID_PARAMETER;
 
-  // Read Pin Direction
+  // Read Pin Direction (MTK hardware: DIR bit 0 = Input -> TRUE, 1 = Output -> FALSE)
   Value = GpioRead (gPlatformInfo.DirOffset + PIN_OFFSET(Pin));
-  *Direction = !!(Value & (1 << (Pin % 32)));
+  *Direction = !(Value & (1 << (Pin % 32)));
 
   return EFI_SUCCESS;
 }
